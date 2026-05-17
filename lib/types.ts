@@ -162,6 +162,16 @@ export interface UserEntity {
   updated_at: string;
 }
 
+export interface BanEntity {
+  id: string;
+  user: UserEntity;
+  banned_by: UserEntity;
+  reason: string;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
 // ─── أسماء قديمة للتوافق مع الكود الحالي (اختياري) ─────────────────────────
 // يمكنك استخدام DriverUserEntity بدلاً من DriverExt و CarEntity بدلاً من DriverCar
 

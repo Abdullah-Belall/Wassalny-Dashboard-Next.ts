@@ -108,3 +108,37 @@ export function adminUpdateCarStatus(
     token,
   });
 }
+
+export function adminBanUser(
+  userId: string,
+  reason: string,
+  token: string | null,
+) {
+  if (!token) throw new Error("Auth required");
+  return apiFetch("/bans/admin", {
+    method: "POST",
+    body: JSON.stringify({ user_id: userId, reason }),
+    token,
+  });
+}
+
+export function adminUnbanUser(banId: string, token: string | null) {
+  if (!token) throw new Error("Auth required");
+  return apiFetch(`/bans/admin/${banId}/unban`, {
+    method: "PATCH",
+    token,
+  });
+}
+
+export function adminUpdateReport(
+  reportId: string,
+  body: { status?: string; admin_notes?: string },
+  token: string | null,
+) {
+  if (!token) throw new Error("Auth required");
+  return apiFetch(`/reports/admin/${reportId}`, {
+    method: "PATCH",
+    body: JSON.stringify(body),
+    token,
+  });
+}
